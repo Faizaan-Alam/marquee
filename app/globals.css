@@ -1,0 +1,546 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* ---------- Themes ----------
+   Colours live only here. Components use theme tokens.
+   --mq-* tokens drive the marquee: frame paint, lightbox face, letters, rails, bulbs. */
+
+@plugin "daisyui/theme" {
+  name: "premiere";
+  default: true;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: #121214;
+  --color-base-200: #1a1a1e;
+  --color-base-300: #0c0c0e;
+  --color-base-content: #fafafa;
+  --color-primary: #7c3aed;
+  --color-primary-content: #ffffff;
+  --color-secondary: #a78bfa;
+  --color-secondary-content: #121214;
+  --color-accent: #a78bfa;
+  --color-accent-content: #121214;
+  --color-neutral: #27272a;
+  --color-neutral-content: #fafafa;
+  --color-info: #60a5fa;
+  --color-info-content: #0b1426;
+  --color-success: #4ade80;
+  --color-success-content: #0b1426;
+  --color-warning: #fbbf24;
+  --color-warning-content: #0b1426;
+  --color-error: #f87171;
+  --color-error-content: #0b1426;
+  --radius-selector: 9999px;
+  --radius-field: 0.5rem;
+  --radius-box: 0.875rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+
+  --field: #0c0c0e;
+  --neon-a: #8b5cf6;
+  --neon-b: #c084fc;
+  --sel: #c4b5fd;
+  --sel-bg: #2a2140;
+  --sel-border: #8b5cf6;
+  --mq-trim-film: #d4a85a;
+  --muted: #a8a8b3;
+  --line: #2c2c32;
+  --edge: #6b6b76;
+  --mq-frame: #111114;
+  --mq-frame-edge: #000000;
+  --mq-face: #fbfbfb;
+  --mq-face-dim: #a1a1aa;
+  --mq-ink: #0a0a0a;
+  --mq-rail: #0a0a0a24;
+  --mq-bulb: #fff4e0;
+  --mq-bulb-off: #2a2a2e;
+  --mq-glow: #8b5cf659;
+  --mq-trim: #8b5cf6;
+  --stage: #000000;
+  --stage-line: #1f1f23;
+}
+
+@plugin "daisyui/theme" {
+  name: "matinee";
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #faf9f7;
+  --color-base-200: #ffffff;
+  --color-base-300: #f3f2ef;
+  --color-base-content: #111113;
+  --color-primary: #6d28d9;
+  --color-primary-content: #ffffff;
+  --color-secondary: #6d28d9;
+  --color-secondary-content: #ffffff;
+  --color-accent: #6d28d9;
+  --color-accent-content: #ffffff;
+  --color-neutral: #1c1c20;
+  --color-neutral-content: #fafafa;
+  --color-info: #2f5f9e;
+  --color-info-content: #ffffff;
+  --color-success: #2b7a4b;
+  --color-success-content: #ffffff;
+  --color-warning: #a16207;
+  --color-warning-content: #ffffff;
+  --color-error: #b91c1c;
+  --color-error-content: #ffffff;
+  --radius-selector: 9999px;
+  --radius-field: 0.5rem;
+  --radius-box: 0.875rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+
+  --field: #ffffff;
+  --neon-a: #8b5cf6;
+  --neon-b: #c084fc;
+  --sel: #6d28d9;
+  --sel-bg: #f3efff;
+  --sel-border: #7c3aed;
+  --mq-trim-film: #d4a85a;
+  --muted: #5c5c66;
+  --line: #dedad3;
+  --edge: #8f8b85;
+  --mq-frame: #111114;
+  --mq-frame-edge: #000000;
+  --mq-face: #fbfbfb;
+  --mq-face-dim: #a1a1aa;
+  --mq-ink: #0a0a0a;
+  --mq-rail: #0a0a0a24;
+  --mq-bulb: #fff4e0;
+  --mq-bulb-off: #2a2a2e;
+  --mq-glow: #8b5cf659;
+  --mq-trim: #8b5cf6;
+  --stage: #000000;
+  --stage-line: #1f1f23;
+}
+
+@plugin "daisyui/theme" {
+  name: "noir";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: #0a0a0a;
+  --color-base-200: #141414;
+  --color-base-300: #000000;
+  --color-base-content: #ededed;
+  --color-primary: #ededed;
+  --color-primary-content: #111111;
+  --color-secondary: #ededed;
+  --color-secondary-content: #111111;
+  --color-accent: #ededed;
+  --color-accent-content: #111111;
+  --color-neutral: #262626;
+  --color-neutral-content: #ededed;
+  --color-info: #d4d4d4;
+  --color-info-content: #111111;
+  --color-success: #d4d4d4;
+  --color-success-content: #111111;
+  --color-warning: #d4d4d4;
+  --color-warning-content: #111111;
+  --color-error: #ffffff;
+  --color-error-content: #111111;
+  --radius-selector: 9999px;
+  --radius-field: 0.5rem;
+  --radius-box: 0.875rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+
+  --field: #000000;
+  --neon-a: #e5e5e5;
+  --neon-b: #737373;
+  --sel: #ffffff;
+  --sel-bg: #262626;
+  --sel-border: #d4d4d4;
+  --mq-trim-film: #bdbdbd;
+  --muted: #a3a3a3;
+  --line: #262626;
+  --edge: #6a6a6a;
+  --mq-frame: #141414;
+  --mq-frame-edge: #050505;
+  --mq-face: #f2f2f2;
+  --mq-face-dim: #8a8a8a;
+  --mq-ink: #111111;
+  --mq-rail: #11111126;
+  --mq-bulb: #f5f5f5;
+  --mq-bulb-off: #3a3a3a;
+  --mq-glow: #ffffff40;
+  --mq-trim: #e5e5e5;
+  --stage: #000000;
+  --stage-line: #222222;
+}
+
+/* ---------- Tailwind tokens ---------- */
+@theme inline {
+  --font-display: var(--font-khand), "Khand", sans-serif;
+  --font-sans: var(--font-inter), "Inter", var(--font-mukta), "Mukta", system-ui, sans-serif;
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Stray pseudo-elements (tooltips near the edge) must never add sideways scrolling.
+     clip, unlike hidden, keeps position: sticky working. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-base-100 text-base-content font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  h1,
+  h2 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  :focus-visible {
+    outline: 2px solid var(--sel-border);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-secondary);
+    color: var(--color-secondary-content);
+  }
+}
+
+/* ---------- daisyUI, tuned to the concept ----------
+   daisyUI 5 ships inside a nested layer of `utilities`, so overrides go through
+   its own --btn-* variables from an @utility, which sits above that nested layer. */
+@utility btn-quiet {
+  &:not(:checked) {
+    --btn-bg: transparent;
+    --btn-border: var(--edge);
+    --btn-fg: var(--color-base-content);
+    --btn-shadow: none;
+  }
+  &:not(:checked):hover {
+    --btn-bg: var(--sel-bg);
+    --btn-border: var(--sel-border);
+    --btn-fg: var(--sel);
+  }
+}
+
+:where(.btn) {
+  min-height: 2.75rem;
+}
+
+/* A choice in a group. One selected state everywhere: violet tint, violet border, violet text. */
+@utility btn-choice {
+  font-weight: 500;
+  &:not(:checked):not(.is-checked) {
+    --btn-bg: var(--color-base-200);
+    --btn-border: var(--edge);
+    --btn-fg: var(--color-base-content);
+    --btn-shadow: none;
+  }
+  &:not(:checked):not(.is-checked):hover {
+    --btn-bg: color-mix(in oklab, var(--sel-bg) 60%, var(--color-base-200));
+    --btn-border: var(--sel-border);
+  }
+  /* Label-wrapped radios: show focus on the label when the hidden input has it. */
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--sel-border);
+    outline-offset: 2px;
+  }
+  &:checked,
+  &.is-checked {
+    --btn-bg: var(--sel-bg);
+    --btn-border: var(--sel-border);
+    --btn-fg: var(--sel);
+    --btn-shadow: none;
+    --btn-inset: 0 0 0 0 transparent;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* Sideways scrollers that don't need a visible bar (touch and trackpads still scroll). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Thin, theme-coloured scrollbars for panels that scroll on their own. */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+
+/* Raised work surface. */
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--color-base-200);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-title {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Sunken input fields. */
+.field {
+  background: var(--field);
+  border-color: var(--edge);
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+.field::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.field:hover {
+  border-color: color-mix(in oklab, var(--sel-border) 50%, var(--edge));
+}
+.field:focus,
+.field:focus-visible {
+  outline: none;
+  border-color: var(--sel-border);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--sel-border) 22%, transparent);
+}
+
+@layer components {
+  .field-label {
+    @apply mb-2 block text-[13px] font-medium;
+    color: var(--muted);
+  }
+  .hint {
+    @apply text-sm;
+    color: var(--muted);
+  }
+}
+
+/* ---------- Stage: black night with a neon horizon under the sign ---------- */
+.stage {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    linear-gradient(to bottom, transparent calc(90% - 1px), color-mix(in oklab, var(--neon-a) 85%, white) 90%, transparent calc(90% + 1.5px)),
+    radial-gradient(ellipse 60% 14% at 50% 90%, color-mix(in oklab, var(--neon-a) 55%, transparent), transparent 70%),
+    radial-gradient(ellipse 35% 9% at 50% 91%, color-mix(in oklab, var(--neon-b) 45%, transparent), transparent 70%),
+    radial-gradient(ellipse 70% 55% at 50% 45%, color-mix(in oklab, var(--mq-glow) 30%, transparent), transparent 72%),
+    var(--stage);
+  box-shadow: inset 0 0 0 1px var(--stage-line);
+  padding: clamp(0.75rem, 2.5cqi, 1.4rem) clamp(1rem, 6cqi, 4rem) clamp(1.4rem, 5.5cqi, 2.75rem);
+}
+
+/* ---------- Marquee (flat) ---------- */
+.mq-wrap[data-variant="film"] {
+  --mq-trim: var(--mq-trim-film);
+}
+
+.mq-wrap {
+  --crest-h: clamp(1.5rem, 6cqi, 2.6rem);
+  position: relative;
+  padding-top: calc(var(--crest-h) * 0.62);
+}
+
+.mq-crest {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  height: var(--crest-h);
+  min-width: 38%;
+  padding-inline: 1.4em;
+  border-radius: calc(var(--crest-h) * 0.3);
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--mq-frame) 85%, white), var(--mq-frame) 45%, color-mix(in oklab, var(--mq-frame) 80%, black));
+  box-shadow:
+    inset 0 0 0 calc(var(--crest-h) * 0.1) var(--mq-frame),
+    inset 0 0 0 calc(var(--crest-h) * 0.14) var(--mq-frame-edge),
+    0 6px 14px -8px var(--mq-frame-edge);
+  color: var(--mq-trim);
+  font-family: var(--font-display);
+  font-size: calc(var(--crest-h) * 0.5);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-shadow: 0 0 6px color-mix(in oklab, var(--mq-trim) 45%, transparent);
+  white-space: nowrap;
+}
+
+.mq {
+  --pad: clamp(1.15rem, 3.8cqi, 2rem);
+  position: relative;
+  padding: var(--pad);
+  border-radius: calc(var(--pad) * 0.55);
+  /* Painted metal: lighter at the top where the street light hits. */
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--mq-frame) 82%, white) 0%, var(--mq-frame) 28%, color-mix(in oklab, var(--mq-frame) 78%, black) 100%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--mq-frame) 60%, white),
+    inset 0 0 0 1px var(--mq-frame-edge),
+    inset 0 -5px 0 var(--mq-frame-edge),
+    0 22px 40px -26px var(--mq-glow),
+    0 14px 24px -18px black;
+}
+
+.mq-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(5rem, 17cqi, 8.25rem);
+  padding: clamp(0.4rem, 1.6cqi, 0.9rem) clamp(0.9rem, 4cqi, 2rem);
+  border-radius: 0.25rem;
+  background: radial-gradient(ellipse at 50% 45%, var(--mq-face) 45%, color-mix(in oklab, var(--mq-face) 72%, var(--mq-face-dim)) 100%);
+  /* Gold trim line, then the shadow of the frame falling onto the board. */
+  box-shadow:
+    0 0 0 2px var(--mq-trim),
+    0 0 12px 1px color-mix(in oklab, var(--mq-trim) 60%, transparent),
+    inset 0 2px 6px -2px rgb(0 0 0 / 0.35),
+    inset 0 0 40px -10px var(--mq-glow);
+  transition: filter 300ms ease;
+}
+
+.mq[data-state="loading"] .mq-face {
+  filter: brightness(0.78);
+}
+
+.mq-text {
+  width: 100%;
+  margin: 0;
+  /* One empty rail above and below, so the board reads as a full letterboard. */
+  padding-block: 0.5lh;
+  color: var(--mq-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs, 8cqi);
+  font-weight: 600;
+  line-height: 1.22;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 0.04em 0.06em rgb(0 0 0 / 0.25);
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+  /* A thin metal rail under every row of letters. */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(1lh - 0.17em),
+    var(--mq-rail) calc(1lh - 0.17em),
+    var(--mq-rail) calc(1lh - 0.11em),
+    transparent calc(1lh - 0.11em),
+    transparent 1lh
+  );
+  background-position: 0 0.5lh;
+}
+
+.mq-word {
+  display: inline-block;
+  padding-inline: 0.04em;
+}
+
+.mq-bulbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mq-bulb {
+  position: absolute;
+  width: clamp(4px, 1cqi, 8px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, white, var(--mq-bulb) 45%);
+  /* Socket ring, then the glow. */
+  box-shadow:
+    0 0 0 2px color-mix(in oklab, var(--mq-frame-edge) 70%, black),
+    0 0 6px 1px var(--mq-glow);
+}
+
+.mq[data-state="loading"] .mq-bulb {
+  animation: bulb-chase 0.75s steps(1, end) infinite;
+  animation-delay: calc(var(--g) * -0.25s);
+}
+
+@keyframes bulb-chase {
+  0%,
+  33% {
+    background: radial-gradient(circle at 35% 35%, white, var(--mq-bulb) 45%);
+    box-shadow:
+      0 0 0 2px color-mix(in oklab, var(--mq-frame-edge) 70%, black),
+      0 0 9px 3px var(--mq-glow);
+  }
+  34%,
+  100% {
+    background: var(--mq-bulb-off);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--mq-frame-edge) 70%, black);
+  }
+}
+
+/* Compact sign on phones once real results are on screen. */
+@media (max-width: 1023px) {
+  .mq-compact {
+    --crest-h: 1.25rem;
+  }
+  .mq-compact .mq {
+    --pad: 0.75rem;
+  }
+  .mq-compact .mq-face {
+    min-height: 3.75rem;
+    padding-block: 0.2rem;
+  }
+  .stage:has(.mq-compact) {
+    padding-bottom: 1.1rem;
+  }
+  .mq-compact .mq-text {
+    font-size: calc(var(--fs, 8cqi) * 0.62);
+    padding-block: 0;
+    background-position: 0 0;
+  }
+  .stage:has(.mq-compact) {
+    padding: 0.6rem 0.75rem 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq[data-state="loading"] .mq-bulb {
+    animation: none;
+    opacity: 0.55;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
