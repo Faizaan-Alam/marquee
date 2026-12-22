@@ -1,7 +1,6 @@
 import "server-only";
 
 import OpenAI from "openai";
-import { createHash } from "node:crypto";
 import { z } from "zod";
 import { SYSTEM_PROMPT, fillEmptyCredits, fullPrompt, tidyText, titlePrompt } from "./prompt";
 import {
@@ -263,9 +262,6 @@ async function withFallback<T>(call: Omit<Call, "maxTokens"> & { maxTokens?: num
       // Status number and provider only: no topic, key or provider message.
       const status = err instanceof OpenAI.APIError ? (err.status ?? "network") : lastError.code;
       console.warn(`[ai] ${provider.name} ${model} failed: ${lastError.code} (${status})`);
-      // TEMPORARY deploy diagnostic: key length and an 8-char hash prefix, never the key.
-      const fp = createHash("sha256").update(provider.apiKey).digest("hex").slice(0, 8);
-      console.warn(`[ai-diag] ${provider.name} key len=${provider.apiKey.length} sha256=${fp}`);
       // A rejected key or request on one provider says nothing about the other, so a
       // cross-provider fallback is always worth one try.
       const crossProvider = attempts.length > 1 && attempts[attempts.length - 1].provider.name !== provider.name;
