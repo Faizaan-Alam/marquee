@@ -237,7 +237,8 @@ async function complete(p: Provider, model: string, call: Call): Promise<string>
 /** Main model first; on a retryable failure, the fallback once. */
 async function withFallback<T>(call: Omit<Call, "maxTokens"> & { maxTokens?: number }, parse: (raw: string) => T): Promise<T> {
   let lastError: AiError = new AiError("upstream", true);
-  for (const { provider, model } of getAttempts()) {
+  const attempts = getAttempts();
+  for (const { provider, model } of attempts) {
     // Gemini spends part of the budget on thinking, so short calls still get room.
     const maxTokens = call.maxTokens
       ? provider.name === "gemini"
@@ -248,7 +249,13 @@ async function withFallback<T>(call: Omit<Call, "maxTokens"> & { maxTokens?: num
       return parse(await complete(provider, model, { ...call, maxTokens }));
     } catch (err) {
       lastError = classify(err);
-      if (!lastError.retryable) break;
+      // Status number and provider only: no topic, key or provider message.
+      const status = err instanceof OpenAI.APIError ? (err.status ?? "network") : lastError.code;
+      console.warn(`[ai] ${provider.name} ${model} failed: ${lastError.code} (${status})`);
+      // A rejected key or request on one provider says nothing about the other, so a
+      // cross-provider fallback is always worth one try.
+      const crossProvider = attempts.length > 1 && attempts[attempts.length - 1].provider.name !== provider.name;
+      if (!lastError.retryable && !crossProvider) break;
     }
   }
   throw lastError;
