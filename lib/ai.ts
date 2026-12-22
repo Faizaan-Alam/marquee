@@ -47,7 +47,17 @@ export class AiError extends Error {
   }
 }
 
-const env = (name: string) => process.env[name]?.trim() ?? "";
+/**
+ * Reads a server variable, forgiving common paste mistakes in hosting dashboards:
+ * the whole "NAME=value" line pasted as the value, or quotes around it.
+ */
+const env = (name: string) => {
+  const raw = process.env[name]?.trim() ?? "";
+  return raw
+    .replace(new RegExp(`^(export\\s+)?${name}\\s*=\\s*`), "")
+    .replace(/^["']|["']$/g, "")
+    .trim();
+};
 
 /**
  * Failure tests point the server at scripts/mock-nvidia.mjs. Only a loopback address
