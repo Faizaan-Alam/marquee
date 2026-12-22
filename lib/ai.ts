@@ -92,29 +92,36 @@ function nvidiaProvider(): Provider | null {
 
 type Attempt = { provider: Provider; model: string };
 
+// Used when a model variable is left empty, so a key alone is enough to work.
+const DEFAULT_MODELS = {
+  gemini: "gemini-3.5-flash-lite",
+  nvidia: "nvidia/nemotron-3-ultra-550b-a55b",
+} as const;
+
 /**
  * Exactly two attempts at most: the main model, then one fallback.
- * With Gemini as main, the fallback is GEMINI_FALLBACK_MODEL if set, otherwise
- * NVIDIA's main model, which runs on separate infrastructure (useful when Google's
- * free tier is overloaded).
+ * Gemini is main when its key is set (unless AI_PROVIDER=nvidia). The fallback is
+ * GEMINI_FALLBACK_MODEL if set, otherwise NVIDIA's main model, which runs on separate
+ * infrastructure (useful when Google's free tier is overloaded). With only an NVIDIA
+ * key, NVIDIA runs alone. Missing model names fall back to the defaults above.
  */
 function getAttempts(): Attempt[] {
   const wanted = env("AI_PROVIDER").toLowerCase();
-  const gemini = geminiProvider();
-  const nvidia = nvidiaProvider();
-  const useGemini = wanted === "gemini" || (wanted !== "nvidia" && Boolean(gemini));
+  const gemini = wanted === "nvidia" ? null : geminiProvider();
+  const nvidia = wanted === "gemini" ? null : nvidiaProvider();
+  const geminiModel = env("GEMINI_MODEL") || DEFAULT_MODELS.gemini;
+  const nvidiaModel = env("NVIDIA_MODEL") || DEFAULT_MODELS.nvidia;
 
-  if (useGemini) {
-    if (!gemini || !env("GEMINI_MODEL")) throw new AiError("not_configured", false);
-    const main: Attempt = { provider: gemini, model: env("GEMINI_MODEL") };
+  if (gemini) {
+    const main: Attempt = { provider: gemini, model: geminiModel };
     const fb = env("GEMINI_FALLBACK_MODEL");
     if (fb && fb !== main.model) return [main, { provider: gemini, model: fb }];
-    if (nvidia && env("NVIDIA_MODEL")) return [main, { provider: nvidia, model: env("NVIDIA_MODEL") }];
+    if (nvidia) return [main, { provider: nvidia, model: nvidiaModel }];
     return [main];
   }
 
-  if (!nvidia || !env("NVIDIA_MODEL")) throw new AiError("not_configured", false);
-  const main: Attempt = { provider: nvidia, model: env("NVIDIA_MODEL") };
+  if (!nvidia) throw new AiError("not_configured", false);
+  const main: Attempt = { provider: nvidia, model: nvidiaModel };
   const fb = env("NVIDIA_FALLBACK_MODEL");
   return fb && fb !== main.model ? [main, { provider: nvidia, model: fb }] : [main];
 }
